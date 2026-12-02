@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Personal portfolio website">
+  <title>My Portfolio | Web Developer</title>
+  <style>
+    :root {
+      --navy: #0b1120;
+      --panel: #151f32;
+      --orange: #ff8c42;
+      --white: #f5f7fb;
+      --muted: #aab3c5;
+      --line: #26334a;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; scroll-padding-top: 85px; }
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--navy);
+      color: var(--white);
+      line-height: 1.6;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { width: min(1100px, 90%); margin: 0 auto; }
+    header {
+      position: sticky; top: 0; z-index: 10;
+      background: rgba(16, 26, 45, .96);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(10px);
+    }
+    nav {
+      min-height: 72px; display: flex; align-items: center;
+      justify-content: space-between; position: relative;
+    }
+    .logo { font-size: 1.45rem; font-weight: 800; }
+    .logo span, .accent { color: var(--orange); }
+    .nav-links { list-style: none; display: flex; gap: 26px; }
+    .nav-links a { transition: color .2s ease; }
+    .nav-links a:hover, .nav-links a:focus-visible { color: var(--orange); }
+    .menu-btn {
+      display: none; border: 1px solid var(--line); border-radius: 8px;
+      background: transparent; color: var(--white); font-size: 1.4rem;
+      padding: 5px 11px; cursor: pointer;
+    }
+    .hero { min-height: 78vh; display: flex; align-items: center; padding: 80px 0; }
+    .hero-content { max-width: 740px; }
+    .eyebrow { color: var(--orange); font-weight: 700; letter-spacing: .12em; }
+    h1 { font-size: clamp(2.7rem, 7vw, 4.8rem); line-height: 1.12; margin: 14px 0; }
+    h2 { font-size: clamp(1.8rem, 4vw, 2.3rem); margin-bottom: 28px; text-align: center; }
+    .hero h2 { text-align: left; margin: 0 0 14px; font-size: clamp(1.35rem, 3vw, 1.8rem); }
+    .hero p, .about-copy, .project-card p, .contact-copy { color: var(--muted); }
+    .hero p { max-width: 650px; font-size: 1.08rem; margin-bottom: 28px; }
+    .btn {
+      display: inline-block; background: var(--orange); color: #111827;
+      padding: 12px 24px; border-radius: 7px; font-weight: 700;
+      transition: transform .2s ease, background .2s ease;
+    }
+    .btn:hover { background: #ffab70; transform: translateY(-2px); }
+    .section { padding: 78px 0; }
+    .section-title span { color: var(--orange); }
+    .about-copy { max-width: 760px; margin: auto; text-align: center; font-size: 1.05rem; }
+    .skills-grid, .projects-grid {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px;
+    }
+    .skill, .project-card {
+      background: var(--panel); border: 1px solid var(--line);
+      border-radius: 12px; padding: 25px; transition: transform .2s, border-color .2s;
+    }
+    .skill { text-align: center; }
+    .skill h3, .project-card h3 { color: var(--orange); }
+    .skill:hover, .project-card:hover { transform: translateY(-5px); border-color: var(--orange); }
+    .project-card p { margin: 12px 0 18px; }
+    .project-link { color: var(--orange); font-weight: 700; }
+    .contact-copy { text-align: center; margin: 0 auto 24px; max-width: 600px; }
+    .contact-actions { text-align: center; }
+    footer {
+      background: #101a2d; border-top: 1px solid var(--line);
+      color: var(--muted); text-align: center; padding: 24px 12px;
+    }
+    footer span { color: var(--orange); }
+    @media (max-width: 760px) {
+      .menu-btn { display: block; }
+      .nav-links {
+        display: none; position: absolute; top: 72px; left: -5.56%;
+        width: 111.12%; padding: 18px 5% 22px; background: #101a2d;
+        border-bottom: 1px solid var(--line); flex-direction: column; gap: 14px;
+      }
+      .nav-links.open { display: flex; }
+      .hero { min-height: 70vh; padding: 65px 0; }
+      .section { padding: 62px 0; }
+      .skills-grid, .projects-grid { grid-template-columns: 1fr; }
+    }
+    @media (min-width: 520px) and (max-width: 760px) {
+      .skills-grid, .projects-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="container" aria-label="Main navigation">
+      <a class="logo" href="#home">My<span>Portfolio.</span></a>
+      <button class="menu-btn" id="menuBtn" type="button"
+        aria-label="Open navigation menu" aria-expanded="false" aria-controls="navLinks">☰</button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero container" id="home">
+      <div class="hero-content">
+        <p class="eyebrow">HELLO, WELCOME TO MY WEBSITE</p>
+        <h1>Hi, I'm <span class="accent">Your Name</span></h1>
+        <h2>I'm a Web Developer</h2>
+        <p>I create modern, responsive and user-friendly websites. I enjoy learning new technologies and turning creative ideas into useful digital experiences.</p>
+        <a class="btn" href="#projects">Explore My Work</a>
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="container">
+        <h2 class="section-title">About <span>Me</span></h2>
+        <p class="about-copy">Hello! I'm a passionate beginner web developer interested in designing and developing beautiful websites. I have knowledge of HTML and CSS and enjoy improving my coding skills every day. My goal is to build useful, attractive and accessible websites that provide a great experience for users.</p>
+      </div>
+    </section>
+
+    <section class="section" id="skills">
+      <div class="container">
+        <h2 class="section-title">My <span>Skills</span></h2>
+        <div class="skills-grid">
+          <div class="skill"><h3>HTML5</h3></div>
+          <div class="skill"><h3>CSS3</h3></div>
+          <div class="skill"><h3>JavaScript</h3></div>
+          <div class="skill"><h3>Responsive Design</h3></div>
+          <div class="skill"><h3>Git &amp; GitHub</h3></div>
+          <div class="skill"><h3>Problem Solving</h3></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="projects">
+      <div class="container">
+        <h2 class="section-title">My <span>Projects</span></h2>
+        <div class="projects-grid">
+          <article class="project-card">
+            <h3>Project 01 — Portfolio</h3>
+            <p>A personal portfolio website built with HTML and CSS to introduce myself and showcase my work.</p>
+            <a class="project-link" href="#contact">Ask me about it →</a>
+          </article>
+          <article class="project-card">
+            <h3>Project 02 — Landing Page</h3>
+            <p>A responsive landing page with a clean layout, modern design and simple navigation.</p>
+            <a class="project-link" href="#contact">Ask me about it →</a>
+          </article>
+          <article class="project-card">
+            <h3>Project 03 — Calculator</h3>
+            <p>A simple calculator interface concept created to practise frontend development skills.</p>
+            <a class="project-link" href="#contact">Ask me about it →</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contact">
+      <div class="container">
+        <h2 class="section-title">Contact <span>Me</span></h2>
+        <p class="contact-copy">Have a project or opportunity in mind? I'd love to hear from you!</p>
+        <div class="contact-actions">
+          <a class="btn" href="mailto:yourname@example.com">Send Me an Email</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2026 <span>Your Name</span>. All Rights Reserved.</p>
+  </footer>
+
+  <script>
+    const menuBtn = document.getElementById("menuBtn");
+    const navLinks = document.getElementById("navLinks");
+
+    menuBtn.addEventListener("click", () => {
+      const isOpen = navLinks.classList.toggle("open");
+      menuBtn.setAttribute("aria-expanded", String(isOpen));
+      menuBtn.setAttribute("aria-label", isOpen ? "Close navigation menu" : "Open navigation menu");
+      menuBtn.textContent = isOpen ? "✕" : "☰";
+    });
+
+    navLinks.querySelectorAll("a").forEach(link => {
+      link.addEventListener("click", () => {
+        navLinks.classList.remove("open");
+        menuBtn.setAttribute("aria-expanded", "false");
+        menuBtn.setAttribute("aria-label", "Open navigation menu");
+        menuBtn.textContent = "☰";
+      });
+    });
+  </script>
+</body>
+</html>
